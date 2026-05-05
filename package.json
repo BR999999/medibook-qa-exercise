@@ -1,0 +1,73 @@
+{
+  "name": "medibook-qa-exercise",
+  "version": "1.0.0",
+  "description": "QA Testing Exercise - MediBook Healthcare Booking Platform",
+  "main": "server/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "start:server": "node server/index.js",
+    "dev:server": "node --watch server/index.js",
+    "install:frontend": "cd frontend && npm install",
+    "start:frontend": "cd frontend && npm run dev",
+    "dev": "echo 'Run npm start:server in one terminal and npm start:frontend in another'",
+    "test": "npm run test:sdk",
+    "test:api": "pytest tests/api",
+    "test:api:task1": "pytest -m task1 tests/api",
+    "test:api:positive": "pytest -m positive tests/api",
+    "test:api:negative": "pytest -m negative tests/api",
+    "test:api:edge": "pytest -m edge tests/api",
+    "test:api:bonus": "pytest -m bonus tests/api",
+    "pretest:e2e": "node node_modules/@playwright/test/cli.js install chromium",
+    "test:e2e": "playwright test",
+    "test:e2e:positive": "playwright test --grep @positive",
+    "test:e2e:negative": "playwright test --grep @negative",
+    "test:e2e:edge": "playwright test --grep @edge",
+    "test:e2e:bonus": "playwright test --grep @bonus",
+    "test:e2e:task2": "playwright test --grep @task2",
+    "test:e2e:repeat": "playwright test --repeat-each=5",
+    "test:sdk": "vitest run",
+    "test:sdk:positive": "vitest run -t @positive",
+    "test:sdk:negative": "vitest run -t @negative",
+    "test:sdk:edge": "vitest run -t @edge",
+    "test:sdk:bonus": "vitest run -t @bonus",
+    "test:sdk:task3": "vitest run -t \"Task3\\\\.\"",
+    "test:sdk:integration": "MEDIBOOK_SDK_INTEGRATION=1 vitest run tests/sdk/medibook.sdk.integration.test.js",
+    "test:all": "npm run test:api && npm run test:e2e && npm run test:sdk",
+    "pretest:all:allure": "npm run pretest:e2e",
+    "test:api:allure": "node scripts/run-pytest-allure.mjs allure-results",
+    "test:all:allure:steps": "node scripts/clean-allure.mjs && node scripts/run-pytest-allure.mjs allure-results-task1 && cross-env ALLURE=1 ALLURE_RESULTS_DIR=allure-results-task2 playwright test && cross-env ALLURE=1 ALLURE_RESULTS_DIR=allure-results-task3 vitest run && node scripts/merge-allure-results.mjs && npm run allure:generate",
+    "test:all:allure": "node scripts/with-api.mjs -- npm run test:all:allure:steps",
+    "test:all:allure:open": "npm run test:all:allure && npx allure open ./allure-report",
+    "allure:generate": "node scripts/rebuild-allure-report.mjs",
+    "allure:open": "node scripts/rebuild-allure-report.mjs && npx allure open ./allure-report",
+    "allure:open:cached": "npx allure open ./allure-report",
+    "allure:preview": "python3 -m http.server 5055 --bind 127.0.0.1 --directory allure-report"
+  },
+  "keywords": [
+    "qa",
+    "testing",
+    "exercise",
+    "healthcare",
+    "booking"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.2",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1",
+    "allure": "^3.7.0",
+    "allure-playwright": "^3.0.5",
+    "allure-vitest": "^3.0.5",
+    "cross-env": "^7.0.3",
+    "typescript": "^5.7.2",
+    "vitest": "^3.2.4"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

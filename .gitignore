@@ -1,0 +1,17 @@
+node_modules/
+allure-results/
+allure-results-task1/
+allure-results-task2/
+allure-results-task3/
+allure-report/
+tests/playwright-report/
+tests/test-results/
+# Legacy Playwright dirs at repo root (safe to delete locally)
+playwright-report/
+test-results/
+frontend/node_modules/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
